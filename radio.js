@@ -278,19 +278,35 @@
   // ── Програвач ────────────────────────────────────────────────────────────────────────────────────
   const audio = new Audio();
   audio.preload = 'auto';
+  const pre = new Audio(); // наступний файл — заздалегідь, щоб стик був без паузи
+  pre.preload = 'auto'; pre.muted = true;
   let on = false, cur = null, loading = false, gen = 0, vol = 1;
+  /** Наскільки ми позаду розкладу (с): додатне — відстаємо. */
+  const lag = () => (cur ? (now() - cur.start) / 1000 - (audio.currentTime - (cur.it.seek ?? 0)) : 0);
 
-  function load(p) {
+  /**
+   * Зіграти запис. `tune` — підключаємось до ефіру: стрибаємо туди, де він за годинником (у розмові — якщо до
+   * початку репліки менше 4 с, то з її початку, щоб не почати з пів слова). Без `tune` — природний стик: файл грає
+   * з початку, ані склада не з'їдаємо; відставання наздоганяємо потім, урізаючи хвіст пісні.
+   */
+  function load(p, tune = false) {
     const my = ++gen;
     cur = p; loading = true;
     audio.src = `audio/${p.it.f}`;
     audio.volume = vol;
     const go = () => {
       if (my !== gen || !on) return;
-      const off = (now() - p.start) / 1000;
-      if (off > p.it.d - 0.3) { advance(); return; }
-      try { audio.currentTime = (p.it.seek ?? 0) + Math.max(0, off); } catch { /* ще не можна — гратиме з початку */ }
+      let from = 0;
+      if (tune) {
+        const off = (now() - p.start) / 1000;
+        if (off > p.it.d - 0.5) { advance(); return; }
+        from = p.it.k === 'song' || off >= 4 ? Math.max(0, off) : 0;
+      }
+      const t0 = (p.it.seek ?? 0) + from;
+      if (t0 > 0.05) { try { audio.currentTime = t0; } catch { /* ще не можна — гратиме з початку */ } }
       audio.play().then(() => { loading = false; }).catch(() => { loading = false; setOn(false); });
+      const n = nextOf(p);
+      if (pre.src !== new URL(`audio/${n.it.f}`, location.href).href) pre.src = `audio/${n.it.f}`;
       paint();
     };
     audio.addEventListener('loadedmetadata', go, { once: true });
@@ -300,31 +316,27 @@
   }
   function advance() {
     if (!on || !cur) return;
-    const live = at(now());
-    // Файл скінчився раніше чи пізніше за розклад — беремо те, що за годинником; якщо годинник ще на цьому ж — наступне.
-    if (live.dn === cur.dn && live.i === cur.i) load(nextOf(cur));
-    else load(live);
+    const n = nextOf(cur), behind = (now() - n.start) / 1000;
+    // Наступне за чергою — якщо не відстали надто (вкладка спала); інакше підключаємось туди, де ефір зараз.
+    if (behind > 12) load(at(now()), true); else load(n);
   }
   audio.addEventListener('ended', advance);
   audio.addEventListener('error', () => { if (on) setTimeout(advance, 800); });
   audio.addEventListener('timeupdate', () => {
     if (!on || !cur || loading) return;
-    const pos = audio.currentTime - (cur.it.seek ?? 0), left = cur.it.d - pos;
-    if (cur.it.fade && left < 2) audio.volume = Math.max(0, vol * left / 2);
+    const pos = audio.currentTime - (cur.it.seek ?? 0);
+    // Відстаємо — пісня закінчується раніше на стільки ж (хвіст тихо стишуємо); розмову не чіпаємо.
+    const catchUp = cur.it.k === 'song' ? Math.min(Math.max(0, lag()), 20) : 0;
+    const left = cur.it.d - catchUp - pos;
+    if ((cur.it.fade || catchUp > 0.3) && left < 2) audio.volume = Math.max(0, vol * left / 2);
     if (left <= 0.05) advance();
   });
-  // Раз на 3 с звіряємося з годинником: інша вкладка чи інший телефон мають чути те саме.
+  // Раз на 3 с звіряємося з годинником. Дрібне відставання наздоганяють пісні; великий розсинхрон (вкладка спала,
+  // пристрій гальмував) — перепідключення туди, де ефір зараз.
   setInterval(() => {
     paint();
     if (!on || !cur || loading || audio.paused) return;
-    const live = at(now());
-    if (live.dn !== cur.dn || live.i !== cur.i) {
-      const n = nextOf(cur);
-      if (n.dn === live.dn && n.i === live.i && live.off < 2) return; // от-от перейдемо самі
-      load(live); return;
-    }
-    const pos = audio.currentTime - (cur.it.seek ?? 0);
-    if (Math.abs(pos - live.off) > 2.5) audio.currentTime = (cur.it.seek ?? 0) + live.off;
+    if (Math.abs(lag()) > 12) load(at(now()), true);
   }, 3000);
 
   function setOn(v) {
@@ -347,7 +359,7 @@
     }
     window.dispatchEvent(new CustomEvent('radio:start'));
     setOn(true);
-    load(at(now()));
+    load(at(now()), true);
   }
   function toggle() { on ? setOn(false) : start(); }
 
@@ -459,5 +471,5 @@
   }).catch(() => {});
 
   // Для перевірки з консолі: що грає в мить ms і розклад години.
-  window.tfm = { at: (ms = now()) => at(ms), day, chart, kyiv, get on() { return on; }, get cur() { return cur; }, audio, now };
+  window.tfm = { at: (ms = now()) => at(ms), day, chart, kyiv, get on() { return on; }, set skew(v) { skew = v; }, get skew() { return skew; }, lag, get cur() { return cur; }, audio, now };
 })();
