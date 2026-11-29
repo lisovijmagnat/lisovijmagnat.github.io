@@ -2,125 +2,326 @@
 <html lang="uk">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Лісовий Магнат. Операція ВІДПЛАТА</title>
-  <meta name="description" content="Українська гра про дідову ділянку лісу, власну пилораму, село й одну дуже важливу справу. Без інтернету, без реклами, без покупок у грі.">
-  <meta name="theme-color" content="#121a15">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Лісовий Магнат. Операція ВІДПЛАТА — українська гра про ліс, село й свою справу</title>
+  <meta name="description" content="Дідова ділянка лісу, своя пилорама, колгосп і вибори голови села. Українська гра без інтернету, реклами й покупок — і живе «Радіо Товстолісся FM» просто на сайті.">
+  <meta name="theme-color" content="#ffcf3f">
   <meta name="google-site-verification" content="NS77cMREhUFTnmFCPZIpLy9Pth-xVrmDytzySDRkRlc">
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/unbounded-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" as="image" href="assets/art/hero-1600.webp" imagesrcset="assets/art/hero-960.webp 960w, assets/art/hero-1600.webp 1600w, assets/art/hero-2400.webp 2400w" imagesizes="100vw">
+  <link rel="stylesheet" href="site.css">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="uk_UA">
   <meta property="og:title" content="Лісовий Магнат. Операція ВІДПЛАТА">
-  <meta property="og:description" content="Дідова ділянка лісу, своя пилорама, колгосп — і мільярд на одну справу.">
+  <meta property="og:description" content="Дідова ділянка лісу, своя пилорама, колгосп — і живе «Радіо Товстолісся FM».">
   <meta property="og:url" content="https://lisovijmagnat.github.io/">
+  <!-- ІЛЮСТРАЦІЯ «og» 1200×630: art-src/og.png → python tools/images.py → og.jpg -->
   <meta property="og:image" content="https://lisovijmagnat.github.io/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <script defer src="radio.js"></script>
+  <script defer src="site.js"></script>
 </head>
 <body>
 
-<header class="top">
-  <a class="brand" href="./"><img src="assets/icon-256.webp" alt=""><span>Лісовий Магнат</span></a>
-  <nav>
-    <a href="#gra">Про гру</a>
-    <a href="#de">Де грати</a>
+<a class="skip" href="#gra">До змісту</a>
+
+<header class="top" id="top">
+  <a class="brand" href="./"><img src="assets/icon-256.webp" alt="" width="40" height="40"><span>Лісовий Магнат</span></a>
+  <nav aria-label="Розділи">
+    <a href="#gra">Гра</a>
+    <a href="#lyudy">Люди</a>
+    <a href="#radio">Радіо</a>
+    <a href="#rolyk">Ролик</a>
+    <a class="nav-cta" href="#zavantazhyty">Завантажити</a>
   </nav>
 </header>
 
 <main>
+  <!-- ═══ 1. Перший екран ═══ -->
   <section class="hero" aria-label="Лісовий Магнат">
-    <picture>
-      <source media="(orientation: portrait) and (max-width: 900px)" srcset="assets/dido-540.webp 540w, assets/dido-941.webp 941w" sizes="100vw">
-      <img src="assets/hero-1672.webp" srcset="assets/hero-960.webp 960w, assets/hero-1672.webp 1672w" sizes="100vw"
-           alt="Осіннє село вечором: хата під стріхою, пилорама, церква, наше ППО збиває шахед" fetchpriority="high">
-    </picture>
-    <div class="wrap hero-text">
-      <h1>Лісовий<br>Магнат</h1>
-      <p class="subtitle">Операція ВІДПЛАТА</p>
-      <p class="lead">Дідова ділянка лісу, своя пилорама, колгосп — і мільярд на одну дуже важливу справу.</p>
-      <div class="cta">
-        <a class="btn btn-main" href="#de">Де пограти</a>
-        <span class="btn btn-soon">▶ Google Play <small>скоро</small></span>
+    <!-- ІЛЮСТРАЦІЯ «hero» — панорама 21:9 (від 2400×1029): art-src/hero.png -->
+    <img class="hero-art" src="assets/art/hero-1600.webp"
+         srcset="assets/art/hero-960.webp 960w, assets/art/hero-1600.webp 1600w, assets/art/hero-2400.webp 2400w" sizes="100vw"
+         alt="Осіннє село Товстолісся надвечір: хати під стріхою, пилорама, церква, ліс на обрії" fetchpriority="high" width="2400" height="1029">
+    <div class="sky" aria-hidden="true"><i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i><i class="cloud c4"></i></div>
+    <div class="smoke" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <p class="hero-kicker">Українська гра про ліс, село й свою справу</p>
+      <h1 class="logo"><span>Лісовий</span><span>Магнат</span></h1>
+      <p class="hero-sub">Операція ВІДПЛАТА</p>
+      <p class="hero-lead">Дідова ділянка лісу, своя пилорама, колгосп і вибори голови села — а по радіо Мирось уже крутить хіт «Лісних бабок».</p>
+      <div class="hero-cta">
+        <button class="btn btn-radio js-radio" type="button" aria-pressed="false" data-on="📻 Слухати радіо" data-off="Вимкнути радіо"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="js-radio-label">📻 Слухати радіо</span></button>
+        <a class="btn btn-main" href="#zavantazhyty">Завантажити</a>
       </div>
-    </div>
-  </section>
-
-  <section id="gra">
-    <div class="wrap story">
-      <div>
-        <p class="eyebrow">Про гру</p>
-        <h2>Ліс тепер твій</h2>
-        <p>Дід Степан залишив тобі хату, сокиру на цвяху і щоденник. Почни з одного гектара й старої сокири: рубай стиглі сосни, сади нові, колі сусідам дрова на зиму.</p>
-        <p>Купуй ліс, став пилораму, сушильню й столярку — і з дідової ділянки виросте справжнє підприємство. А наприкінці щоденника дід розкаже, чого «не знайшов у паперах» у 1994-му.</p>
-        <blockquote class="note">
-          Якщо ти це читаєш — значить, ліс тепер твій.
-          <cite>— дід Степан</cite>
-        </blockquote>
-      </div>
-      <div class="story-art">
-        <picture>
-          <source media="(orientation: portrait) and (max-width: 900px)" srcset="assets/hero-960.webp">
-          <img src="assets/dido-941.webp" alt="Пень із сокирою й дідовим щоденником, пес дивиться на село" loading="lazy">
-        </picture>
-      </div>
-    </div>
-  </section>
-
-  <section class="features">
-    <div class="wrap">
-      <p class="eyebrow">Що в грі</p>
-      <h2>Ціле село на одній мапі</h2>
-      <div class="grid">
-        <article class="card"><div class="ico">🌲</div><h3>Живий ліс</h3>
-          <p>Дерева ростуть роками, дуб — найдовше. Буря валить сосни, короїд точить кору, влітку горить. Лікуй, гаси, ори протипожежні смуги.</p></article>
-        <article class="card"><div class="ico">🏭</div><h3>Своя справа</h3>
-          <p>Колода → дошка → суха → калібрована, бочки для винарень, пелети з тирси. Наймай людей, бери кредит, відбивайся від рекету й перевірок.</p></article>
-        <article class="card"><div class="ico">📉</div><h3>Живий ринок</h3>
-          <p>Ціни гуляють: то бум відбудови, то конкурент завіз дешевші дрова. Продай вчасно — або притримай на складі.</p></article>
-        <article class="card"><div class="ico">🐄</div><h3>Колгосп і заправка</h3>
-          <p>Підніми з руїн ферму й корівник — молоковоз щоранку повезе молоко в район. Викупи стару АЗС на виїзді з села.</p></article>
-        <article class="card"><div class="ico">🏡</div><h3>Село й люди</h3>
-          <p>Галя, Петро, отець Василь, Ніна Петрівна — у кожного своя історія. Допомагай, будуй церкву, школу й дорогу — і, може, село обере тебе головою.</p></article>
-        <article class="card"><div class="ico">📻</div><h3>Радіо «Товстолісся FM»</h3>
-          <p>Свої пісні про село, новини, що збуваються в грі, і дзвінки сусідів живими голосами.</p></article>
-        <article class="card"><div class="ico">💞</div><h3>Своя половинка</h3>
-          <p>Сільська дискотека, побачення біля ставка, суперник Едик — і весілля на все село з короваєм і «Лісними бабками».</p></article>
-        <article class="card"><div class="ico">🛡️</div><h3>Війна поруч</h3>
-          <p>Тривоги, шахеди, укриття, своя мобільна група й ППО. Підприємство має вистояти.</p></article>
-        <article class="card"><div class="ico">🚀</div><h3>Операція «Відплата»</h3>
-          <p>Мільярд, дідова таємниця з 1994-го і одна дуже важлива справа наприкінці.</p></article>
-      </div>
-    </div>
-  </section>
-
-  <section id="de" class="where">
-    <div class="wrap">
-      <p class="eyebrow">Де грати</p>
-      <h2>Телефон, планшет і ПК</h2>
-      <p>Гра готується до виходу в Google Play. Далі — версія для Windows. Слідкуйте за новинами тут.</p>
-      <ul class="facts">
-        <li><span class="flag" aria-hidden="true"></span>Повністю українською</li>
-        <li>🎙️ З голосом діда</li>
-        <li>📴 Без інтернету</li>
-        <li>🚫 Без реклами й покупок</li>
-        <li>📱 Книжкова й альбомна</li>
-        <li>🍂 Пори року на 3D-мапі</li>
+      <ul class="badges">
+        <li><span class="flag" aria-hidden="true"></span>Повністю українською</li><li>📴 Без інтернету</li><li>🚫 Без реклами й покупок</li>
       </ul>
+    </div>
+    <a class="scroll-hint" href="#gra" aria-label="Гортати далі">⌄</a>
+  </section>
+
+  <!-- ═══ 2. Шлях гри ═══ -->
+  <section id="gra" class="path">
+    <div class="wrap">
+      <p class="eyebrow">Про гру</p>
+      <h2>Ліс тепер твій</h2>
+      <p class="intro">Дід Степан залишив тобі хату, сокиру на цвяху й щоденник. Далі — сам. Від одного гектара до найбільшої справи в районі.</p>
+      <ol class="steps">
+        <li class="step">
+          <!-- ІЛЮСТРАЦІЯ «path-1» 4:3 (від 1200×900): art-src/path-1.png — дідова ділянка -->
+          <div class="step-art"><img src="assets/art/path-1-800.webp" srcset="assets/art/path-1-480.webp 480w, assets/art/path-1-800.webp 800w" sizes="(min-width: 900px) 340px, 92vw" alt="Дідова хатина й вулики на галявині серед лісу" loading="lazy" width="800" height="600"></div>
+          <span class="step-n">1</span>
+          <h3>Дідова ділянка</h3>
+          <p>Гектар лісу й стара сокира. Рубай стиглі сосни, сади нові, вези сусідам дрова на зиму, став вулики біля акації.</p>
+        </li>
+        <li class="step">
+          <!-- ІЛЮСТРАЦІЯ «path-2» 4:3: art-src/path-2.png — підприємство -->
+          <div class="step-art"><img src="assets/art/path-2-800.webp" srcset="assets/art/path-2-480.webp 480w, assets/art/path-2-800.webp 800w" sizes="(min-width: 900px) 340px, 92vw" alt="Лісопильне підприємство: цехи, сушильня, сонячні панелі" loading="lazy" width="800" height="600"></div>
+          <span class="step-n">2</span>
+          <h3>Своє підприємство</h3>
+          <p>Пилорама, сушильня, столярка, пелети з тирси й бочки для винарень. Наймай людей, бери кредит, відбивайся від рекету й перевірок.</p>
+        </li>
+        <li class="step">
+          <!-- ІЛЮСТРАЦІЯ «path-3» 4:3: art-src/path-3.png — голова села -->
+          <div class="step-art"><img src="assets/art/path-3-800.webp" srcset="assets/art/path-3-480.webp 480w, assets/art/path-3-800.webp 800w" sizes="(min-width: 900px) 340px, 92vw" alt="Товстолісся згори: церква, школа, нова дорога" loading="lazy" width="800" height="600"></div>
+          <span class="step-n">3</span>
+          <h3>Голова села</h3>
+          <p>Церква, школа, дорога без ям. Село пам'ятає добро — і, може, обере тебе головою замість Кравця з його гречкою.</p>
+        </li>
+      </ol>
+      <blockquote class="diary">Якщо ти це читаєш — значить, ліс тепер твій.<cite>— дід Степан, щоденник</cite></blockquote>
+    </div>
+  </section>
+
+  <!-- ═══ 3. Люди Товстолісся ═══ -->
+  <section id="lyudy" class="people">
+    <div class="wrap">
+      <p class="eyebrow">Люди Товстолісся</p>
+      <h2>У кожного — свій голос</h2>
+      <p class="intro">Переверніть картку й натисніть ▶ — це справжні голоси з гри.</p>
+      <ul class="cards">
+        <li class="pcard" style="--c:#c8552f">
+          <button class="pcard-in" type="button" aria-label="Мирось — перевернути картку">
+            <span class="face front"><span class="ava">🎙️</span><b>Мирось</b><small>ведучий «Радіо Товстолісся FM»</small></span>
+            <span class="face back"><q>Добрий день, Товстолісся! З вами Мирось і «Радіо Товстолісся FM» — найгучніше радіо на три села!</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/call/radio-hello.ogg">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#a2365a">
+          <button class="pcard-in" type="button" aria-label="Баба Явдоха — перевернути картку">
+            <span class="face front"><span class="ava">🥁</span><b>Баба Явдоха</b><small>бубон «Лісних бабок», 89 років</small></span>
+            <span class="face back"><q>Я — Явдоха. А десятка — це десять пісень. Я рахувала двічі!</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/radio/hit/ya-in-1.ogg">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#2f5fae">
+          <button class="pcard-in" type="button" aria-label="Ярик — перевернути картку">
+            <span class="face front"><span class="ava">🎧</span><b>Ярик</b><small>онук баби Явдохи, «Топ-5 Вайбу»</small></span>
+            <span class="face back"><q>Всім привіт, хто не бумер! А хто бумер — теж привіт, я сьогодні добрий.</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/radio/hit/yar-in-2.ogg">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#7a5a2a">
+          <button class="pcard-in" type="button" aria-label="Отець Василь — перевернути картку">
+            <span class="face front"><span class="ava"><img src="assets/people/church.webp" alt="" width="120" height="168" loading="lazy"></span><b>Отець Василь</b><small>настоятель, любить хіп-хоп</small></span>
+            <span class="face back"><q>Мир вам, Товстолісся! Новорічна двадцятка — святковий стиль! Федьку, давай біт…</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/radio/hit/vas-in-1.ogg">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#4b2a52">
+          <button class="pcard-in" type="button" aria-label="Кравець — перевернути картку">
+            <span class="face front"><span class="ava">🎩</span><b>Кравець</b><small>ділок, вічний суперник</small></span>
+            <span class="face back"><q>Подумай ще раз, чи треба тобі в голови. Село — воно пам'ятливе. І я теж.</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/people/kravets-election.ogg">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#c98a12">
+          <button class="pcard-in" type="button" aria-label="Галя — перевернути картку">
+            <span class="face front"><span class="ava"><img src="assets/people/halya.webp" alt="" width="120" height="168" loading="lazy"></span><b>Галя</b><small>сусідка й пасічниця</small></span>
+            <span class="face back"><q>Ой, чула я — Кравець знову щось мутить. Ти там дивися.</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/people/halya-gossip.ogg">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#b8860b">
+          <button class="pcard-in" type="button" aria-label="Зоя Жало — перевернути картку">
+            <span class="face front"><span class="ava">🐝</span><b>Зоя Жало</b><small>журналістка, програма «Жало»</small></span>
+            <span class="face back"><q>Я стою в ямі. Не біля ями — в ямі! Пане голово, де асфальт?</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/radio/zhalo-yama.ogg" data-to="10">▶ Голос</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ 4. Радіо ═══ -->
+  <section id="radio" class="radio">
+    <div class="wrap">
+      <p class="eyebrow">Прямий ефір</p>
+      <h2>Радіо Товстолісся FM</h2>
+      <p class="intro">Радіо з гри живе своїм життям і тут: пісні, Мирось, «Жало», хіт-паради. Ефір іде за київським годинником — однаковий для всіх, хто зараз слухає.</p>
+
+      <div class="onair">
+        <!-- ІЛЮСТРАЦІЯ «studio» 16:9 (від 1600×900): art-src/studio.png — радіостудія Мирося -->
+        <div class="studio slot" data-ph="🎙️ радіостудія" style="--ph:linear-gradient(135deg,#3b1d4a,#8a3a2a 60%,#f0a63a)">
+          <img src="assets/art/studio-1200.webp" srcset="assets/art/studio-640.webp 640w, assets/art/studio-1200.webp 1200w" sizes="(min-width: 900px) 520px, 92vw" alt="Радіостудія в Товстоліссі: Мирось біля мікрофона" loading="lazy" width="1200" height="675" onerror="this.remove()">
+          <span class="live"><i></i> В ЕФІРІ · <span class="js-clock">--:--</span></span>
+        </div>
+        <div class="now">
+          <p class="now-kind"><span class="js-now-kind">Ефір</span></p>
+          <p class="now-title js-now-title">Налаштовуємо приймач…</p>
+          <p class="now-who js-now-who"></p>
+          <p class="now-sub js-now-sub" aria-live="polite"></p>
+          <div class="bar"><i class="js-now-bar"></i></div>
+          <p class="now-next js-next"></p>
+          <div class="now-ctl">
+            <button class="btn btn-radio big js-radio" type="button" aria-pressed="false" data-on="▶ Увімкнути" data-off="Вимкнути"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="js-radio-label">▶ Увімкнути</span></button>
+            <label class="vol">🔊 <input class="js-vol" type="range" min="0" max="1" step="0.05" value="1" aria-label="Гучність"></label>
+          </div>
+          <p class="status js-radio-status"></p>
+        </div>
+      </div>
+
+      <h3 class="sub-h">Хіт-паради тижня</h3>
+      <p class="js-today today"></p>
+      <div class="hosts js-charts">
+        <article class="host" data-chart="yar" style="--c:#2f5fae">
+          <!-- ІЛЮСТРАЦІЯ «host-yar» 1:1 (від 1024×1024): art-src/host-yar.png — Ярик -->
+          <div class="host-art slot" data-ph="🎧" style="--ph:linear-gradient(135deg,#1f3f8a,#7a3fd0)"><img src="assets/art/host-yar-512.webp" srcset="assets/art/host-yar-256.webp 256w, assets/art/host-yar-512.webp 512w" sizes="120px" alt="Ярик" loading="lazy" width="512" height="512" onerror="this.remove()"></div>
+          <div><h4>«Топ-5 Вайбу»</h4><p class="when">Ярик · ср–пт, 17:00 і 21:00</p><p>Фонк, трап і сленг. «Рейтинг чесний: рахував по переглядах. Усі три — мої».</p></div>
+          <ol></ol>
+        </article>
+        <article class="host" data-chart="ya" style="--c:#a2365a">
+          <!-- ІЛЮСТРАЦІЯ «host-ya» 1:1: art-src/host-ya.png — баба Явдоха -->
+          <div class="host-art slot" data-ph="🥁" style="--ph:linear-gradient(135deg,#a2365a,#f0a63a)"><img src="assets/art/host-ya-512.webp" srcset="assets/art/host-ya-256.webp 256w, assets/art/host-ya-512.webp 512w" sizes="120px" alt="Баба Явдоха" loading="lazy" width="512" height="512" onerror="this.remove()"></div>
+          <div><h4>«Явдошина десятка»</h4><p class="when">баба Явдоха · сб–нд, 11:00 і 18:00</p><p>Полька й гармошка. Перше місце — завжди «Лісні бабки»: «журі — це я».</p></div>
+          <ol></ol>
+        </article>
+        <article class="host" data-chart="vas" style="--c:#7a5a2a">
+          <!-- ІЛЮСТРАЦІЯ «host-vas» 1:1: art-src/host-vas.png — отець Василь -->
+          <div class="host-art slot" data-ph="⛪" style="--ph:linear-gradient(135deg,#5a3a1a,#d8a640)"><img src="assets/art/host-vas-512.webp" srcset="assets/art/host-vas-256.webp 256w, assets/art/host-vas-512.webp 512w" sizes="120px" alt="Отець Василь" loading="lazy" width="512" height="512" onerror="this.remove()"></div>
+          <div><h4>«Новорічна двадцятка»</h4><p class="when">отець Василь · грудень–січень, щовечора о 19:00</p><p>Бум-беп 90-х, дзвіночки, паламар Федько на вертушках.</p></div>
+          <ol></ol>
+        </article>
+      </div>
+      <p class="fine">Пісні й голоси згенерував автор гри на платних акаунтах Suno та ElevenLabs. Радіо не стежить за вами й нічого не зберігає.</p>
+    </div>
+  </section>
+
+  <!-- ═══ 5. Пори року ═══ -->
+  <section class="seasons" aria-labelledby="pory">
+    <div class="wrap"><p class="eyebrow">Рік у Товстоліссі</p><h2 id="pory">Чотири пори — чотири гри</h2></div>
+    <!-- ІЛЮСТРАЦІЇ «season-*» 3:1 (від 2400×800): art-src/season-winter.png, season-spring, season-summer, season-autumn -->
+    <article class="season" style="--c:#2b6cb0">
+      <img src="assets/art/season-winter-1600.webp" srcset="assets/art/season-winter-800.webp 800w, assets/art/season-winter-1600.webp 1600w" sizes="100vw" alt="Зимове Товстолісся: ялинка біля сільради, церква в снігу" loading="lazy" width="1600" height="533">
+      <div class="wrap"><h3>❄️ Зима</h3><p>Дрова в ціні, Різдво на все село, а ввечері — «Новорічна двадцятка» отця Василя.</p></div>
+    </article>
+    <article class="season" style="--c:#d6457a">
+      <img src="assets/art/season-spring-1600.webp" srcset="assets/art/season-spring-800.webp 800w, assets/art/season-spring-1600.webp 1600w" sizes="100vw" alt="Весна: квітуча яблуня, лісовоз біля хати" loading="lazy" width="1600" height="533">
+      <div class="wrap"><h3>🌸 Весна</h3><p>Саджанці — в землю, бджоли — в поле, акація цвіте, а виноградарі чекають стовпчиків.</p></div>
+    </article>
+    <article class="season" style="--c:#2f8f46">
+      <img src="assets/art/season-summer-1600.webp" srcset="assets/art/season-summer-800.webp 800w, assets/art/season-summer-1600.webp 1600w" sizes="100vw" alt="Літо: зелене село, підприємство й ліс до обрію" loading="lazy" width="1600" height="533">
+      <div class="wrap"><h3>☀️ Літо</h3><p>Будівельний сезон: дошку беруть — тільки встигай пиляти. Але бережи ліс від пожеж.</p></div>
+    </article>
+    <article class="season" style="--c:#d9771f">
+      <img src="assets/art/season-autumn-1600.webp" srcset="assets/art/season-autumn-800.webp 800w, assets/art/season-autumn-1600.webp 1600w" sizes="100vw" alt="Осінній ліс у жовтому й помаранчевому" loading="lazy" width="1600" height="533">
+      <div class="wrap"><h3>🍂 Осінь</h3><p>Осінній базар, вино в бочках, дрова на зиму — і найкращі ціни для тих, хто вчасно продав.</p></div>
+    </article>
+  </section>
+
+  <!-- ППО вночі -->
+  <section class="ppo">
+    <div class="wrap ppo-in">
+      <!-- ІЛЮСТРАЦІЯ «ppo» 16:9 (від 1600×900): art-src/ppo.png — ППО вночі над селом -->
+      <div class="ppo-art"><img src="assets/art/ppo-1600.webp" srcset="assets/art/ppo-800.webp 800w, assets/art/ppo-1600.webp 1600w" sizes="(min-width: 900px) 560px, 92vw" alt="Мобільна вогнева група ППО біля підприємства" loading="lazy" width="1600" height="900"></div>
+      <div>
+        <p class="eyebrow">Війна поруч</p>
+        <h2>Небо на замок</h2>
+        <p>Тривоги, шахеди, укриття. Своя мобільна група й ППО біля підприємства. Уночі — тривожно, вранці — «Наші відпрацювали чисто. Дякуємо ППО!» І село живе далі.</p>
+        <p class="fine">Без жахів і крові — гра про те, як громада тримається разом.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 6. Ролик ═══ -->
+  <section id="rolyk" class="video">
+    <div class="wrap">
+      <p class="eyebrow">Ролик</p>
+      <h2>Подивіться, як живе Товстолісся</h2>
+      <div class="player">
+        <!-- Ролик: assets/video/trailer.mp4 (з promo/build гри, 1280×720). Постер — ІЛЮСТРАЦІЯ «poster» 16:9 -->
+        <video controls playsinline preload="none" poster="assets/art/poster-1600.webp" width="1280" height="720">
+          <source src="assets/video/trailer.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 7. Завантажити ═══ -->
+  <section id="zavantazhyty" class="get">
+    <div class="wrap">
+      <p class="eyebrow">Завантажити</p>
+      <h2>Грайте на телефоні й ПК</h2>
+      <div class="stores">
+        <div class="store">
+          <span class="store-ico">🤖</span>
+          <h3>Android</h3>
+          <p>Телефон і планшет, книжкова й альбомна орієнтація.</p>
+          <span class="btn btn-soon" aria-disabled="true">▶ Google Play <small>скоро</small></span>
+        </div>
+        <div class="store">
+          <span class="store-ico">🖥️</span>
+          <h3>Windows</h3>
+          <p>Великий екран, миша й клавіатура, той самий збережений світ.</p>
+          <span class="btn btn-soon" aria-disabled="true">Steam <small>скоро</small></span>
+        </div>
+      </div>
+      <ul class="facts">
+        <li><span class="flag" aria-hidden="true"></span>Повністю українською</li><li>🎙️ Живі голоси</li><li>📴 Без інтернету</li><li>🚫 Без реклами й покупок</li><li>🍂 Пори року на 3D-мапі</li><li>📻 Своє радіо з 35 піснями</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ 8. Новини розробки ═══ -->
+  <section class="news">
+    <div class="wrap">
+      <p class="eyebrow">Новини розробки</p>
+      <h2>Що нового в Товстоліссі</h2>
+      <div class="posts">
+        <article><time datetime="2026-11-29">29 листопада 2026</time><h3>Три хіт-паради на радіо</h3><p>«Топ-5 Вайбу» від Ярика, «Явдошина десятка» й «Новорічна двадцятка» отця Василя — з власними заставками, жартами й чесними ▲▼. А ще — цей сайт із живим ефіром.</p></article>
+        <article><time datetime="2026-11-20">20 листопада 2026</time><h3>Програма «Жало»</h3><p>Зоя Жало стоїть у ямі й питає, де асфальт. Плюс «Гаряча лінія», «Коліна баби Явдохи» й кримінальна хроніка дільничного Сергія.</p></article>
+        <article><time datetime="2026-11-05">5 листопада 2026</time><h3>Перший ролик</h3><p>Село з висоти, цехи зсередини, Різдво під снігом — і «Слава Україні!» наприкінці.</p></article>
+        <article><time datetime="2026-10-28">28 жовтня 2026</time><h3>Гра готується до Google Play</h3><p>Політика конфіденційності опублікована, гра проходить останні перевірки перед виходом.</p></article>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="foot">
   <div class="wrap">
-    <span>© 2026 «Лісовий Магнат»</span>
-    <nav>
+    <a class="brand" href="#top"><img src="assets/icon-256.webp" alt="" width="40" height="40" loading="lazy"><span>Лісовий Магнат</span></a>
+    <p>© 2026 автор гри «Лісовий Магнат». Усі права захищено.</p>
+    <nav aria-label="Підвал">
       <a href="mailto:lisovij.magnat@gmail.com">lisovij.magnat@gmail.com</a>
       <a href="privacy/">Політика конфіденційності</a>
     </nav>
   </div>
 </footer>
+
+<!-- Липкий міні-програвач -->
+<aside class="mini" aria-label="Радіо Товстолісся FM">
+  <button class="mini-btn js-radio" type="button" aria-pressed="false" data-on="▶" data-off="⏸" aria-label="Увімкнути або вимкнути радіо"><span class="js-radio-label">▶</span></button>
+  <a class="mini-txt" href="#radio">
+    <span class="mini-top"><span class="dot"></span> Товстолісся FM · <span class="js-now-kind">Ефір</span></span>
+    <span class="mini-title js-now-title">Налаштовуємо приймач…</span>
+    <span class="mini-sub js-now-sub"></span>
+  </a>
+  <i class="mini-bar js-now-bar"></i>
+</aside>
 
 </body>
 </html>
