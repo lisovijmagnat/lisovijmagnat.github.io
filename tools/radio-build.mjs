@@ -25,7 +25,7 @@ const songs = SONGS.filter((s) => SONG_FILES.includes(s.id)).map((s) => {
 });
 
 // ── Репліки Мирося й рубрик (voice/call/<id>.ogg). Без новин стану гри (news-*), порад (tip-*), дзвінків.
-const keep = /^(radio-hello|radio-id-|radio-song|radio-after|radio-news|radio-interview|radio-silence|song-intro-|song-after-|life-|ad-|hist-|weather-|crime-[123]$|zhalo-(in|out|misc)-)/;
+const keep = /^(radio-hello|radio-id-|radio-song|radio-after|radio-news|radio-interview|radio-silence|song-intro-|song-after-|life-|ad-|hist-|weather-|crime-[123]$|zhalo-(in|out|misc)-|school-(in-\d+|b\d+|t\d+)$)/; // «Школа Магната»: основи й тонкощі; секрети (school-s*) — лише в грі
 const text = {};
 for (const l of RADIO_LINES) {
   if (!l.voice || !keep.test(l.id)) continue;

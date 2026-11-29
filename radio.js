@@ -189,6 +189,21 @@
       return x ? dj(x, x.startsWith('ad-') ? { title: 'Реклама' } : x.startsWith('radio-id') ? { k: 'jingle', title: 'Позивний' } : { title: 'Сільське життя' }) : jingle();
     };
     const chartsHere = [];
+    // «Школа Магната з Миросем»: раз на 5 пісень (як RADIO.lessonEvery у грі). Уроки — основи й тонкощі — ідуть
+    // перемішаним колом: жоден не повторюється, доки не прозвучать усі; порядок сталий від дня й номера кола.
+    const LESSONS = ids(/^school-[bt]\d+$/);
+    let songsDay = 0, lessonN = 0, lessonCycle = [];
+    const lesson = () => {
+      if (!LESSONS.length) return null;
+      const j = lessonN % LESSONS.length;
+      if (j === 0) {
+        const rr = rng(`school:${dn}:${lessonN / LESSONS.length}`), prev = lessonCycle[lessonCycle.length - 1];
+        lessonCycle = [...LESSONS].sort(() => rr() - 0.5);
+        if (lessonCycle[0] === prev) lessonCycle.push(lessonCycle.shift()); // на стику кіл — не той самий урок двічі
+      }
+      lessonN++;
+      return lessonCycle[j];
+    };
 
     let guard = 0;
     while (t < END && guard++ < 3000) {
@@ -236,6 +251,16 @@
       }
       if (part === 'morning' && k.h < 9 && n === 2) { const s = fresh(ids(/^radio-silence/)); if (s) push(dj(s)); }
       if (n % 2 === 1) { const a = fresh(ids(/^ad-/)); if (a) push(dj(a, { title: 'Реклама' })); }
+      if (songsDay % 5 === 4) {
+        const l = lesson();
+        if (l) {
+          push(sting('radio/sting_rubric.ogg', 'Школа Магната'));
+          const si = fresh(ids(/^school-in-/));
+          if (si) push(dj(si, { title: 'Школа Магната' }));
+          push(dj(l, { title: 'Школа Магната' }));
+        }
+      }
+      songsDay++;
       const song = pickSong(r, recent, k);
       recent.push(song.id); if (recent.length > 8) recent.shift();
       const named = r.chance(0.5) && has(`song-intro-${song.id}`) ? `song-intro-${song.id}` : fresh(['radio-song', 'radio-song-2', 'radio-song-3', 'radio-song-4']);
