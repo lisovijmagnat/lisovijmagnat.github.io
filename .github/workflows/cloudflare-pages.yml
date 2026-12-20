@@ -1,0 +1,43 @@
+# Викладка сайту на Cloudflare Pages (lisovijmagnat.com) після кожного пушу в main.
+# GitHub Pages (lisovijmagnat.github.io) працює як і раніше — це запасна копія.
+# Токен — секрет CLOUDFLARE_API_TOKEN (право лише «Cloudflare Pages: Edit»).
+name: Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: cloudflare-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Зібрати теку для викладки (без службових файлів)
+        run: |
+          mkdir _site
+          rsync -a \
+            --exclude='.git' --exclude='.github' --exclude='.claude' \
+            --exclude='tools' --exclude='art-src' --exclude='README.md' --exclude='_site' \
+            ./ _site/
+          du -sh _site
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Викласти на Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 3971cbb39ee67ed5804683f14edb0f17
+        run: |
+          # Перший запуск створює проєкт; далі команда просто каже, що він уже є.
+          npx --yes wrangler@4 pages project create lisovijmagnat --production-branch=main || true
+          npx --yes wrangler@4 pages deploy _site --project-name=lisovijmagnat --branch=main --commit-dirty=true

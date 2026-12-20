@@ -1,0 +1,7 @@
+# Cloudflare Pages: скільки браузер тримає файли в кеші (GitHub Pages цей файл ігнорує).
+/assets/*
+  Cache-Control: public, max-age=604800
+/audio/*
+  Cache-Control: public, max-age=604800
+/*.png
+  Cache-Control: public, max-age=604800
