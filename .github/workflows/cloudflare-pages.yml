@@ -25,7 +25,7 @@ jobs:
           mkdir _site
           rsync -a \
             --exclude='.git' --exclude='.github' --exclude='.claude' \
-            --exclude='tools' --exclude='art-src' --exclude='README.md' --exclude='_site' \
+            --exclude='tools' --exclude='art-src' --exclude='_content' --exclude='README.md' --exclude='_site' \
             ./ _site/
           du -sh _site
 

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Лісовий Магнат. Операція ВІДПЛАТА — українська гра про ліс, село й свою справу</title>
-  <meta name="description" content="Дідова ділянка лісу, своя пилорама, колгосп і вибори голови села. Українська гра без інтернету, реклами й покупок — і живе «Радіо Товстолісся FM» просто на сайті.">
+  <meta name="description" content="Дідова ділянка лісу, пилорама й цехи, сад, виноградник і гуральня, пасіка, ферма, весілля й вибори голови села. Українська гра без інтернету, реклами й покупок — і живе «Радіо Товстолісся FM» просто на сайті.">
   <meta name="theme-color" content="#ffcf3f">
   <meta name="google-site-verification" content="NS77cMREhUFTnmFCPZIpLy9Pth-xVrmDytzySDRkRlc">
   <link rel="icon" type="image/png" href="favicon.png">
@@ -32,9 +32,11 @@
   <a class="brand" href="./"><img src="assets/icon-256.webp" alt="" width="40" height="40"><span>Лісовий Магнат</span></a>
   <nav aria-label="Розділи">
     <a href="#gra">Гра</a>
+    <a href="#gospodarstvo">Господарство</a>
+    <a href="#selo">Село</a>
+    <a href="#zapysky">Записки</a>
     <a href="#lyudy">Люди</a>
     <a href="#radio">Радіо</a>
-    <a href="#rolyk">Ролик</a>
     <a class="nav-cta" href="#zavantazhyty">Завантажити</a>
   </nav>
 </header>
@@ -53,7 +55,7 @@
       <p class="hero-kicker">Українська гра про ліс, село й свою справу</p>
       <h1 class="logo"><span>Лісовий</span><span>Магнат</span></h1>
       <p class="hero-sub">Операція ВІДПЛАТА</p>
-      <p class="hero-lead">Дідова ділянка лісу, своя пилорама, колгосп і вибори голови села — а по радіо Мирось уже крутить хіт «Лісних бабок».</p>
+      <p class="hero-lead">Дідова ділянка лісу, свої цехи, сад, виноградник і пасіка, весілля й вибори голови села — а по радіо Мирось уже крутить хіт «Лісних бабок».</p>
       <div class="hero-cta">
         <button class="btn btn-radio js-radio" type="button" aria-pressed="false" data-on="📻 Слухати радіо" data-off="Вимкнути радіо"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span><span class="js-radio-label">📻 Слухати радіо</span></button>
         <a class="btn btn-main" href="#zavantazhyty">Завантажити</a>
@@ -65,36 +67,208 @@
     <a class="scroll-hint" href="#gra" aria-label="Гортати далі">⌄</a>
   </section>
 
-  <!-- ═══ 2. Шлях гри ═══ -->
+  <!-- ═══ 2. Ролик ═══ -->
+  <section id="rolyk" class="video">
+    <div class="wrap">
+      <p class="eyebrow">Новий ролик</p>
+      <h2>Село живе — і житиме</h2>
+      <p class="intro">Дві хвилини Товстолісся під нашу пісню «Село живе»: збитий шахед, ранок у лісі, цехи, сад, пасіка, свята — і «Слава Україні!» наприкінці.</p>
+      <div class="player">
+        <video controls playsinline preload="none" poster="assets/shots/poster5-1280.webp" width="1280" height="720">
+          <source src="assets/video/trailer.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 3. Від сокири до лісгоспу — справжні знімки з гри ═══ -->
   <section id="gra" class="path">
     <div class="wrap">
       <p class="eyebrow">Про гру</p>
-      <h2>Ліс тепер твій</h2>
-      <p class="intro">Дід Степан залишив тобі хату, сокиру на цвяху й щоденник. Далі — сам. Від одного гектара до найбільшої справи в районі.</p>
-      <ol class="steps">
-        <li class="step">
-          <!-- ІЛЮСТРАЦІЯ «path-1» 4:3 (від 1200×900): art-src/path-1.png — дідова ділянка -->
-          <div class="step-art"><img src="assets/art/path-1-800.webp" srcset="assets/art/path-1-480.webp 480w, assets/art/path-1-800.webp 800w" sizes="(min-width: 900px) 340px, 92vw" alt="Дідова хатина й вулики на галявині серед лісу" loading="lazy" width="800" height="600"></div>
-          <span class="step-n">1</span>
-          <h3>Дідова ділянка</h3>
-          <p>Гектар лісу й стара сокира. Рубай стиглі сосни, сади нові, вези сусідам дрова на зиму, став вулики біля акації.</p>
-        </li>
-        <li class="step">
-          <!-- ІЛЮСТРАЦІЯ «path-2» 4:3: art-src/path-2.png — підприємство -->
-          <div class="step-art"><img src="assets/art/path-2-800.webp" srcset="assets/art/path-2-480.webp 480w, assets/art/path-2-800.webp 800w" sizes="(min-width: 900px) 340px, 92vw" alt="Лісопильне підприємство: цехи, сушильня, сонячні панелі" loading="lazy" width="800" height="600"></div>
-          <span class="step-n">2</span>
-          <h3>Своє підприємство</h3>
-          <p>Пилорама, сушильня, столярка, пелети з тирси й бочки для винарень. Наймай людей, бери кредит, відбивайся від рекету й перевірок.</p>
-        </li>
-        <li class="step">
-          <!-- ІЛЮСТРАЦІЯ «path-3» 4:3: art-src/path-3.png — голова села -->
-          <div class="step-art"><img src="assets/art/path-3-800.webp" srcset="assets/art/path-3-480.webp 480w, assets/art/path-3-800.webp 800w" sizes="(min-width: 900px) 340px, 92vw" alt="Товстолісся згори: церква, школа, нова дорога" loading="lazy" width="800" height="600"></div>
-          <span class="step-n">3</span>
-          <h3>Голова села</h3>
-          <p>Церква, школа, дорога без ям. Село пам'ятає добро — і, може, обере тебе головою замість Кравця з його гречкою.</p>
-        </li>
-      </ol>
+      <h2>Від сокири до лісгоспу</h2>
+      <p class="intro">Дід Степан залишив тобі хату, сокиру на цвяху й щоденник. Далі — сам. Гортайте: це справжні знімки з гри, від першого дня до найбільшої справи в районі.</p>
+      <div class="stages js-stages">
+        <div class="stage-view">
+          <img class="js-stage-img" src="assets/shots/etap-01-sadyba-1600.webp" srcset="assets/shots/etap-01-sadyba-800.webp 800w, assets/shots/etap-01-sadyba-1600.webp 1600w" sizes="(min-width: 1160px) 1100px, 96vw" alt="Дідова садиба: хата, повітка, дідова яблуня" width="1600" height="900" loading="lazy">
+          <button class="stage-arrow prev js-stage-prev" type="button" aria-label="Попередній етап">‹</button>
+          <button class="stage-arrow next js-stage-next" type="button" aria-label="Наступний етап">›</button>
+        </div>
+        <div class="stage-text"><span class="stage-n js-stage-n">1 / 7</span><h3 class="js-stage-h">Дідова садиба</h3><p class="js-stage-p">Стара хата, повітка, склад колод і хвора дідова яблуня. Перша сосна, перші дрова сусідам, перша копійка.</p></div>
+        <ol class="stage-dots" aria-label="Етапи">
+          <li><button type="button" aria-current="step" data-img="etap-01-sadyba" data-h="Дідова садиба" data-p="Стара хата, повітка, склад колод і хвора дідова яблуня. Перша сосна, перші дрова сусідам, перша копійка.">Садиба</button></li>
+          <li><button type="button" data-img="etap-02-dilyanka" data-h="Робоча ділянка" data-p="Уся «брудна» робота переїжджає з двору на пустир: біржа колод, вагончик-контора й перша мала пилорама.">Ділянка</button></li>
+          <li><button type="button" data-img="etap-03-dilyanka-tsekhy" data-h="Пилорама й дровокольня" data-p="Маршрут: біржа → пилорама → склад дошок, біржа → дровокольня → дровітня. Не встигає тачка — цех стоїть і каже чому.">Цехи</button></li>
+          <li><button type="button" data-img="etap-04-dilyanka-povna" data-h="Ділянка на повну" data-p="Двопильна пилорама, верстат-дровокол, два навантажувачі, ФЕМ у дворі, бетонний паркан, адмінбудівля й своє світло.">На повну</button></li>
+          <li><button type="button" data-img="etap-05-pidpryiemstvo" data-h="Своє підприємство" data-p="Кредит у банку — і колгоспна галявина твоя. Лісовози, ваги на КПП, цех розпилки, дровокольний і чистовий цехи, автопарк.">Підприємство</button></li>
+          <li><button type="button" data-img="etap-06-sushylnia" data-h="Сушильня й побут" data-p="Сушильні камери й хімобробка, суха лінія, їдальня для людей, пожежна водойма, перша черга сонячних панелей.">Сушильня</button></li>
+          <li><button type="button" data-img="etap-07-lisgosp" data-h="Лісгосп" data-p="Пелетний цех із силосами, біо-ТЕЦ на тирсі, сонячне поле на задній половині, охорона й ЧОП. Найбільша справа в районі.">Лісгосп</button></li>
+        </ol>
+      </div>
       <blockquote class="diary">Якщо ти це читаєш — значить, ліс тепер твій.<cite>— дід Степан, щоденник</cite></blockquote>
+    </div>
+  </section>
+
+  <!-- ═══ 4. Господарство — вкладки ═══ -->
+  <section id="gospodarstvo" class="farm">
+    <div class="wrap">
+      <p class="eyebrow">Господарство</p>
+      <h2>Чим живе господарство</h2>
+      <p class="intro">Ліс — лише початок. Сад, виноградник, стара гуральня, пасіка, корівник і заправка — у кожного свій ринок, свої люди й своя пора року.</p>
+      <div class="tabs js-tabs" role="tablist" aria-label="Господарство">
+        <button role="tab" aria-selected="true" aria-controls="t-lis" id="b-lis">🌲 Ліс</button>
+        <button role="tab" aria-selected="false" aria-controls="t-zavod" id="b-zavod" tabindex="-1">🪚 Цехи</button>
+        <button role="tab" aria-selected="false" aria-controls="t-sad" id="b-sad" tabindex="-1">🍎 Сад</button>
+        <button role="tab" aria-selected="false" aria-controls="t-vyno" id="b-vyno" tabindex="-1">🍇 Виноградник і гуральня</button>
+        <button role="tab" aria-selected="false" aria-controls="t-pasika" id="b-pasika" tabindex="-1">🐝 Пасіка</button>
+        <button role="tab" aria-selected="false" aria-controls="t-ferma" id="b-ferma" tabindex="-1">🐄 Ферма</button>
+        <button role="tab" aria-selected="false" aria-controls="t-azs" id="b-azs" tabindex="-1">⛽ АЗС</button>
+        <button role="tab" aria-selected="false" aria-controls="t-groshi" id="b-groshi" tabindex="-1">💰 Гроші</button>
+      </div>
+
+      <article class="tab" role="tabpanel" id="t-lis" aria-labelledby="b-lis">
+        <div class="tab-art"><img src="assets/shots/lis-1600.webp" srcset="assets/shots/lis-800.webp 800w, assets/shots/lis-1600.webp 1600w" sizes="(min-width: 900px) 600px, 92vw" alt="Ранок у лісі: лісоруби на ділянці, лісовоз на дорозі" width="1600" height="900" loading="lazy"></div>
+        <div class="tab-text">
+          <h3>П'ять ділянок лісу</h3>
+          <p>Від дідового клаптя до Старої діброви, де дуби пам'ятають прадідів. Рубаєш стигле, садиш нове, корчуєш пні. Лікуєш хворі дерева, рубаєш руді сосни, поки короїд не перескочив, прибираєш вітровал після буревію й ореш протипожежні смуги.</p>
+          <p>Згодом даєш наряди найманим: лісорубам — що рубати, лісничому — де садити. Акація відростає з пня сама, дуб — найдорожчий, але росте найдовше.</p>
+          <ul class="chips"><li>Сосна, дуб, акація</li><li>Короїд — травень–вересень</li><li>Пожежі в посуху</li><li>Буревії восени</li></ul>
+        </div>
+      </article>
+      <article class="tab" role="tabpanel" id="t-zavod" aria-labelledby="b-zavod" hidden>
+        <div class="tab-art"><img src="assets/shots/plant-1600.webp" srcset="assets/shots/plant-800.webp 800w, assets/shots/plant-1600.webp 1600w" sizes="(min-width: 900px) 600px, 92vw" alt="Підприємство згори: цехи, навантажувачі, сонячне поле, ТЕЦ" width="1600" height="900" loading="lazy"></div>
+        <div class="tab-text">
+          <h3>Ланцюжок цехів</h3>
+          <p>Лісовози везуть колоди на біржу, далі — розпилка, дровокольний і чистовий цехи, сушильні камери з антисептиком і антипіреном, суха лінія з каліброваною й меблевою дошкою, пелетний цех і біо-ТЕЦ на відходах.</p>
+          <p>Начальники цехів, оператори, профком, бухгалтерія, переговорна для інвесторів. І рекет біля КПП, і перевірки з податкової.</p>
+          <ul class="chips"><li>43 товари на ринку</li><li>Своє сонячне поле</li><li>Наймані — живі люди з рівнями</li></ul>
+        </div>
+      </article>
+      <article class="tab" role="tabpanel" id="t-sad" aria-labelledby="b-sad" hidden>
+        <div class="tab-art"><img src="assets/shots/sadbloom-1600.webp" srcset="assets/shots/sadbloom-800.webp 800w, assets/shots/sadbloom-1600.webp 1600w" sizes="(min-width: 900px) 600px, 92vw" alt="Колгоспний яблуневий сад цвіте у травні" width="1600" height="900" loading="lazy"></div>
+        <div class="tab-text">
+          <h3>Колгоспний яблуневий сад</h3>
+          <p>Занедбаний сад уздовж дороги — береш в оренду в сільради й за рік піднімаєш, бо інакше договір розірвуть. Розчищаєш, ставиш вагончик, наймаєш садівників і завсаду, восени — збирачів із села.</p>
+          <p>Яблука псуються, тож головне рішення — що продати восени дешево, а що притримати в сховищі до весни. А завсаду може виявитися злодійкуватим — слухай плітки Галі.</p>
+          <ul class="chips"><li>Білий налив — серпень</li><li>Слава переможцю — вересень</li><li>Ренет Симиренка — жовтень</li><li>Травневі заморозки</li></ul>
+        </div>
+      </article>
+      <article class="tab" role="tabpanel" id="t-vyno" aria-labelledby="b-vyno" hidden>
+        <div class="tab-art"><img src="assets/shots/vyno-1600.webp" srcset="assets/shots/vyno-800.webp 800w, assets/shots/vyno-1600.webp 1600w" sizes="(min-width: 900px) 600px, 92vw" alt="Виноградник на шпалерах восени" width="1600" height="900" loading="lazy"></div>
+        <div class="tab-text">
+          <h3>Виноградник і стара гуральня</h3>
+          <p>Лоза на шпалері зі своїх акацієвих стовпчиків. Виноград лежить лише кілька днів — або на гуральню, або гуртом одразу.</p>
+          <p>Панську гуральню з червоної цегли відбудовуєш крок за кроком: прес, чани, мідний куб, бондарня. Вино, сидр, коньяк, яблучний бренді й віскі «Товстолісся» витримуються в льоху й дорожчають з роками. Або самогон — швидкі гроші, але дільничний не дрімає.</p>
+          <ul class="chips"><li>Ізабелла, Аліготе, Одеський чорний</li><li>Ліцензії й акциз</li><li>Бочки дорожчають роками</li></ul>
+        </div>
+      </article>
+      <article class="tab" role="tabpanel" id="t-pasika" aria-labelledby="b-pasika" hidden>
+        <div class="tab-art"><img src="assets/shots/pasika-1600.webp" srcset="assets/shots/pasika-800.webp 800w, assets/shots/pasika-1600.webp 1600w" sizes="(min-width: 900px) 600px, 92vw" alt="Пасіка: ряди вуликів, хатинка пасічника" width="1600" height="900" loading="lazy"></div>
+        <div class="tab-text">
+          <h3>Пасіка й медова комора</h3>
+          <p>Від 6 до 36 вуликів, медогонка й комора аж до «Медосховища». Галя-бджолярка стає завпасікою: доглядає вулики, підганяє пасічників і помічає, хто відливає мед собі.</p>
+          <ul class="chips"><li>Акацієвий — травень–червень</li><li>Лісовий — червень–липень</li><li>Польовий — до вересня</li><li>Гречаний — липень–серпень</li></ul>
+        </div>
+      </article>
+      <article class="tab" role="tabpanel" id="t-ferma" aria-labelledby="b-ferma" hidden>
+        <div class="tab-art"><img src="assets/shots/kolhosp-1600.webp" srcset="assets/shots/kolhosp-800.webp 800w, assets/shots/kolhosp-1600.webp 1600w" sizes="(min-width: 900px) 600px, 92vw" alt="Колгоспна ферма: корівник, сінник, силосна траншея" width="1600" height="900" loading="lazy"></div>
+        <div class="tab-text">
+          <h3>Колгоспна ферма</h3>
+          <p>Руїни корівника колгоспу «Шлях Ілліча» з берізкою на даху. На торгах — Кравець. Латаєш стіни, кроєш дах, купуєш нетелей. Далі — доїльний блок, сінник, силосна траншея й молоковоз. Доярки, скотар і ветеринар; молоко щодня їде на молокозавод району.</p>
+          <ul class="chips"><li>Улітку сінокіс</li><li>Узимку корови на сіні</li></ul>
+        </div>
+      </article>
+      <article class="tab" role="tabpanel" id="t-azs" aria-labelledby="b-azs" hidden>
+        <div class="tab-art"><img src="assets/shots/azs-1600.webp" srcset="assets/shots/azs-800.webp 800w, assets/shots/azs-1600.webp 1600w" sizes="(min-width: 900px) 600px, 92vw" alt="Заправка «Товстоліс» уночі" width="1600" height="900" loading="lazy"></div>
+        <div class="tab-text">
+          <h3>Заправка на виїзді</h3>
+          <p>Руїна радянської заправки — і через кілька років сучасна АЗС із магазином, мийкою й рестораном зі стоянкою для фур. Своє пальне дешевше, решту продаєш селу й трасі. Ціни гуляють хвилями, бувають дефіцити.</p>
+        </div>
+      </article>
+      <article class="tab" role="tabpanel" id="t-groshi" aria-labelledby="b-groshi" hidden>
+        <div class="tab-art"><img src="assets/shots/zavod-1600.webp" srcset="assets/shots/zavod-800.webp 800w, assets/shots/zavod-1600.webp 1600w" sizes="(min-width: 900px) 600px, 92vw" alt="Двір підприємства влітку" width="1600" height="900" loading="lazy"></div>
+        <div class="tab-text">
+          <h3>Живий ринок і гроші</h3>
+          <p>Ціни гуляють за сезоном і хвилями, продав багато — ціна сідає. Конкуренти, серед них Кравець, б'ють саме по тому, на чому ти заробляєш. Радіо попереджає про зміни на кілька днів раніше.</p>
+          <p>Банк і кредитна історія, оренда землі, ФОП чи ТОВ, податкова з перевірками, зарплати й премії. Не вистачило на зарплату — люди не йдуть, але працюють повільніше. Дашборди «Гроші», «Аналітика» й «Капітал» — щоб бачити, куди йде кожна гривня.</p>
+          <ul class="chips"><li>Замовлення платять більше</li><li>Що далі возиш — то дорожче</li><li>Що більша повага села — то дешевший кредит</li></ul>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ═══ 5. Село живе ═══ -->
+  <section id="selo" class="village">
+    <div class="wrap">
+      <p class="eyebrow">Товстолісся</p>
+      <h2>Село живе</h2>
+      <p class="intro">Тридцять місць на карті — і в кожному хтось живе, працює, свариться й мириться. Церква, школа, ставок, клуб із дискотекою, кафе, пошта, банк, ФАП і опорний пункт.</p>
+      <figure class="map-wide">
+        <img src="assets/shots/karta-iso-1600.webp" srcset="assets/shots/karta-iso-800.webp 800w, assets/shots/karta-iso-1600.webp 1600w" sizes="(min-width: 1160px) 1100px, 96vw" alt="Товстолісся згори: село, підприємство, сад і ліс навколо" width="1600" height="900" loading="lazy">
+        <figcaption>Товстолісся згори — знімок з гри</figcaption>
+      </figure>
+      <div class="life">
+        <article class="lcard">
+          <img src="assets/shots/wedding-800.webp" alt="Літня ніч: шатро біля клубу, дискотека" width="800" height="450" loading="lazy">
+          <div><h3>💍 Своя половинка</h3><p>На дискотеці в клубі — п'ятеро кандидатів, і в кожного свій характер. Побачення біля ставка, у кафе, суперник Едик на гучному авто — і весілля з шатром на все село. А потім — сім'я й вечори вдома.</p>
+            <ul class="faces"><li><img src="assets/people/oksana_post.webp" alt="Оксана" width="120" height="168" loading="lazy"><span>Оксана</span></li><li><img src="assets/people/iryna.webp" alt="Ірина" width="120" height="168" loading="lazy"><span>Ірина</span></li><li><img src="assets/people/maria.webp" alt="Марія" width="120" height="168" loading="lazy"><span>Марія</span></li><li><img src="assets/people/taras.webp" alt="Тарас" width="120" height="168" loading="lazy"><span>Тарас</span></li><li><img src="assets/people/andrii.webp" alt="Андрій" width="120" height="168" loading="lazy"><span>Андрій</span></li></ul></div>
+        </article>
+        <article class="lcard">
+          <img src="assets/shots/village-800.webp" alt="Вечірнє село: хати, церква, дороги" width="800" height="450" loading="lazy">
+          <div><h3>🗳️ Голова села</h3><p>З третього року — вибори. Агітуєш, дебатуєш із Кравцем, а він везе гречку й обіцяє асфальт. Переможеш — керуєш бюджетом громади й приймаєш людей.</p></div>
+        </article>
+        <article class="lcard">
+          <img src="assets/shots/stavok-800.webp" alt="Ставок улітку: пляж, кладка, парасолі" width="800" height="450" loading="lazy">
+          <div><h3>⚽ Ставок і ФК «Лісовик»</h3><p>Улітку на ставку засмагають, узимку ковзаються, на Водохреще пірнають в йордань. На стадіоні біля школи — «Лісовик», де колись лівим краєм грав сам дід: форма, газон, тренер і Кубок Храму.</p></div>
+        </article>
+        <article class="lcard">
+          <img src="assets/shots/rizdvo-800.webp" alt="Різдво: ялинка на площі, колядники, сільрада в гірляндах" width="800" height="450" loading="lazy">
+          <div><h3>⛪ Церква й свята</h3><p>Різдво з дідухом, кутею й вертепом, Великдень із освяченим кошиком, Храм на Миколи з ярмарком і концертом «Лісних бабок». У свято все село біля церкви — і наймані не працюють.</p></div>
+        </article>
+        <article class="lcard">
+          <img src="assets/shots/aleya-800.webp" alt="Алея захисників: прапори над могилами" width="800" height="450" loading="lazy">
+          <div><h3>🕯️ Пам'ять</h3><p>Алея захисників на цвинтарі й пам'ятник на площі. Міняєш вицвілі прапори, ставиш лампадки й квіти. Школа плете маскувальні сітки — купиш спанбонд, і партія швидше поїде на фронт.</p></div>
+        </article>
+        <article class="lcard">
+          <img src="assets/shots/guralnia-800.webp" alt="Стара гуральня з червоної цегли" width="800" height="450" loading="lazy">
+          <div><h3>📜 Що ховає Соснова балка</h3><p>Фінальна глава «Операція ВІДПЛАТА». Дід дещо «не знайшов у паперах» у 1994-му — і зізнається в цьому лише наприкінці щоденника. Більше — без спойлерів.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 6. Записки діда ═══ -->
+  <section id="zapysky" class="notes">
+    <div class="wrap">
+      <p class="eyebrow">Щоденник</p>
+      <h2>Записки діда Степана</h2>
+      <p class="intro">27 записів — дід веде тебе від першої сосни до останньої таємниці. Перші вісім — тут, з дідовим голосом. Решта — під скріпкою: їх відкриває гра.</p>
+      <ol class="pages">
+        <li class="page"><b>Сокира на цвяху</b><p>Онуче, якщо ти це читаєш — значить, ліс тепер твій. Сокира висить у сараї на цвяху. Почни з сосни: вона м'яка, рука звикне. Дуб не чіпай, поки не навчишся.</p><span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/dido_axe.ogg">▶ Голос діда</span></li>
+        <li class="page"><b>Перша копійка</b><p>Сусідка Галя завжди бере колоди на господарство. Не торгуйся з нею сильно — вона мені тридцять років борщ носила.</p><span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/dido_sell.ogg">▶ Голос діда</span></li>
+        <li class="page"><b>Дрова — це гроші взимку</b><p>Колода — то ще не гроші. Розколи її — і восени люди заплатять удвічі. Акацієві дрова горять, як вугілля, за них дають найбільше. А от дуб на дрова — гріх: з нього дошка цінніша.</p><span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/dido_split.ogg">▶ Голос діда</span></li>
+        <li class="page"><b>Зрубав одне — посади два</b><p>Ліс — не шахта, він вертається, якщо його поважати. На пень сосна не сяде — спершу викорчуй. А акацію й садити не треба: сама з пня полізе, вперта, як твоя бабця.</p><span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/dido_plant.ogg">▶ Голос діда</span></li>
+        <li class="page"><b>Петро не підведе</b><p>Петро через дорогу п'є, але сокиру тримає краще за мене. Поклич його — хай допомагає, поки ти на базарі.</p><span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/dido_petro.ogg">▶ Голос діда</span></li>
+        <li class="page"><b>Гостре залізо</b><p>Моя сокира пам'ятає ще Хрущова. Купи нову — і побачиш, як швидше піде.</p><span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/dido_tool.ogg">▶ Голос діда</span></li>
+        <li class="page"><b>Акація — дерево вперте</b><p>Акацію рубай сміливо: через пару місяців з пня піде паросль. А в травні вона цвіте так, що голова паморочиться. Тримай вулики — мед акацієвий найдорожчий.</p><span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/dido_acacia.ogg">▶ Голос діда</span></li>
+        <li class="page"><b>Мотоблок</b><p>По сусідах тачкою багато не продаси. Купи мотоблок із причепом — у райцентрі на базарі ціни вищі, і людей більше. Тільки бензину йому підливай.</p><span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/dido_cart.ogg">▶ Голос діда</span></li>
+      </ol>
+      <h3 class="sub-h">Під скріпкою</h3>
+      <ol class="locked" start="9">
+        <li>Короїд <i>Руда сосна — тривожний знак.</i></li>
+        <li>Буревій <i>Восени бувають такі вітри…</i></li>
+        <li>Чверть мільйона <i>…і хто ходить лісом уночі.</i></li>
+        <li>Вогонь <i>Найстрашніше в лісі — не злодій.</i></li>
+        <li>Дуб любить терпіння <i>Гроші, що ростуть самі.</i></li>
+        <li>Дерева теж хворіють <i>Дерево хворіє, як людина.</i></li>
+        <li>Друга ділянка <i>Біля ставка продають землю.</i></li>
+        <li>М'яч на горищі <i>Одна історія сімдесят восьмого року.</i></li>
+        <li>Слово тримаєш <i>А ім'я лишається.</i></li>
+        <li>Своя справа <i>Ти вже не з сокирою — ти господар.</i></li>
+        <li>Свій цех <i>Хто пиляє свій ліс сам…</i></li>
+        <li>Останній запис <i>Чи справді останній?</i></li>
+        <li>Ще одне <i>Дід зізнається, що збрехав.</i></li>
+        <li class="ch">Операція ВІДПЛАТА <i>ще шість записів · фінальна глава</i></li>
+      </ol>
     </div>
   </section>
 
@@ -103,7 +277,7 @@
     <div class="wrap">
       <p class="eyebrow">Люди Товстолісся</p>
       <h2>У кожного — свій голос</h2>
-      <p class="intro">Переверніть картку й натисніть ▶ — це справжні голоси з гри.</p>
+      <p class="intro">Майже сорок героїв — і більшість дзвонить тобі справжнім голосом. Переверніть картку й натисніть ▶.</p>
       <ul class="cards">
         <li class="pcard" style="--c:#c8552f">
           <button class="pcard-in" type="button" aria-label="Мирось — перевернути картку">
@@ -135,7 +309,7 @@
         </li>
         <li class="pcard" style="--c:#4b2a52">
           <button class="pcard-in" type="button" aria-label="Кравець — перевернути картку">
-            <span class="face front"><span class="ava">🎩</span><b>Кравець</b><small>ділок, вічний суперник</small></span>
+            <span class="face front"><span class="ava"><img src="assets/people/kravets.webp" alt="" width="120" height="168" loading="lazy"></span><b>Кравець</b><small>ділок, вічний суперник</small></span>
             <span class="face back"><q>Подумай ще раз, чи треба тобі в голови. Село — воно пам'ятливе. І я теж.</q></span>
           </button>
           <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/people/kravets-election.ogg">▶ Голос</span>
@@ -149,10 +323,80 @@
         </li>
         <li class="pcard" style="--c:#b8860b">
           <button class="pcard-in" type="button" aria-label="Зоя Жало — перевернути картку">
-            <span class="face front"><span class="ava">🐝</span><b>Зоя Жало</b><small>журналістка, програма «Жало»</small></span>
+            <span class="face front"><span class="ava"><img src="assets/people/zoya.webp" alt="" width="120" height="168" loading="lazy"></span><b>Зоя Жало</b><small>журналістка, програма «Жало»</small></span>
             <span class="face back"><q>Я стою в ямі. Не біля ями — в ямі! Пане голово, де асфальт?</q></span>
           </button>
           <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/radio/zhalo-yama.ogg" data-to="10">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#6b4a2a">
+          <button class="pcard-in" type="button" aria-label="Дід Степан — перевернути картку">
+            <span class="face front"><span class="ava">📓</span><b>Дід Степан</b><small>залишив хату, ліс і щоденник</small></span>
+            <span class="face back"><q>Онуче, якщо ти це читаєш — значить, ліс тепер твій.</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/dido_axe.ogg">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#3f7d2a">
+          <button class="pcard-in" type="button" aria-label="Петро — перевернути картку">
+            <span class="face front"><span class="ava"><img src="assets/people/petro.webp" alt="" width="120" height="168" loading="lazy"></span><b>Петро</b><small>сусід, перший помічник у лісі</small></span>
+            <span class="face back"><q>Слухай, після бурі в лісі навалило! Я візьмуся за вітровал, бо ж згниє.</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/call/petro-storm.ogg">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#2e6b3a">
+          <button class="pcard-in" type="button" aria-label="Іванович — перевернути картку">
+            <span class="face front"><span class="ava"><img src="assets/people/ivanovych.webp" alt="" width="120" height="168" loading="lazy"></span><b>Іванович</b><small>лісничий, знає кожне дерево</small></span>
+            <span class="face back"><q>Гарно в тебе ліс росте. Дід би радів.</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/call/ivanovych-good.ogg">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#5a4a8a">
+          <button class="pcard-in" type="button" aria-label="Степанович — перевернути картку">
+            <span class="face front"><span class="ava"><img src="assets/people/head.webp" alt="" width="120" height="168" loading="lazy"></span><b>Степанович</b><small>голова сільради</small></span>
+            <span class="face back"><q>Люди дякують. Кажуть: хоч хтось у селі не тільки собі гребе. Добре зробив.</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/call/head-thanks.ogg">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#2a7ab0">
+          <button class="pcard-in" type="button" aria-label="Ігор Сергійович — перевернути картку">
+            <span class="face front"><span class="ava"><img src="assets/people/coach.webp" alt="" width="120" height="168" loading="lazy"></span><b>Ігор Сергійович</b><small>тренер ФК «Лісовик»</small></span>
+            <span class="face back"><q>Бігають, як кури від шуліки, але характер є. Дайте мені місяць!</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/call/coach-hello.ogg">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#9a5a1a">
+          <button class="pcard-in" type="button" aria-label="Толік — перевернути картку">
+            <span class="face front"><span class="ava"><img src="assets/people/dealer.webp" alt="" width="120" height="168" loading="lazy"></span><b>Толік</b><small>перекупник</small></span>
+            <span class="face back"><q>Братан, у тебе в лісі склад під зав'язку! Давай заберу кругляк — зате сьогодні.</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/call/dealer-full.ogg">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#8a2a2a">
+          <button class="pcard-in" type="button" aria-label="Василь Гнатович — перевернути картку">
+            <span class="face front"><span class="ava"><img src="assets/people/union.webp" alt="" width="120" height="168" loading="lazy"></span><b>Василь Гнатович</b><small>профком підприємства</small></span>
+            <span class="face back"><q>Твій лісоруб уже майстер, а платиш як учневі. Підніми, бо переманить Кравець.</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/call/union-raise.ogg">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#2a6a8a">
+          <button class="pcard-in" type="button" aria-label="Аліна — перевернути картку">
+            <span class="face front"><span class="ava"><img src="assets/people/bank.webp" alt="" width="120" height="168" loading="lazy"></span><b>Аліна</b><small>банк</small></span>
+            <span class="face back"><q>Добрий день, банк! Нагадуємо: завтра платіж за кредитом. Гарного дня!</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/call/bank-due.ogg">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#4a4a4a">
+          <button class="pcard-in" type="button" aria-label="Оксана Петрівна — перевернути картку">
+            <span class="face front"><span class="ava"><img src="assets/people/tax.webp" alt="" width="120" height="168" loading="lazy"></span><b>Оксана Петрівна</b><small>податкова</small></span>
+            <span class="face back"><q>Пільгові два місяці закінчились. Зареєструйтесь як ФОП — бо далі штраф.</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/call/tax-start.ogg">▶ Голос</span>
+        </li>
+        <li class="pcard" style="--c:#222">
+          <button class="pcard-in" type="button" aria-label="Колектори — перевернути картку">
+            <span class="face front"><span class="ava"><img src="assets/people/collector.webp" alt="" width="120" height="168" loading="lazy"></span><b>Колектори</b><small>якщо не платити кредит</small></span>
+            <span class="face back"><q>Слухай сюди. Борг тепер у нас. Плюс двадцять відсотків.</q></span>
+          </button>
+          <span class="voice-btn js-voice" role="button" tabindex="0" aria-pressed="false" data-src="audio/voice/call/collector-first.ogg">▶ Голос</span>
         </li>
       </ul>
     </div>
@@ -212,26 +456,33 @@
     </div>
   </section>
 
-  <!-- ═══ 5. Пори року ═══ -->
-  <section class="seasons" aria-labelledby="pory">
-    <div class="wrap"><p class="eyebrow">Рік у Товстоліссі</p><h2 id="pory">Чотири пори — чотири гри</h2></div>
-    <!-- ІЛЮСТРАЦІЇ «season-*» 3:1 (від 2400×800): art-src/season-winter.png, season-spring, season-summer, season-autumn -->
-    <article class="season" style="--c:#2b6cb0">
-      <img src="assets/art/season-winter-1600.webp" srcset="assets/art/season-winter-800.webp 800w, assets/art/season-winter-1600.webp 1600w" sizes="100vw" alt="Зимове Товстолісся: ялинка біля сільради, церква в снігу" loading="lazy" width="1600" height="533">
-      <div class="wrap"><h3>❄️ Зима</h3><p>Дрова в ціні, Різдво на все село, а ввечері — «Новорічна двадцятка» отця Василя.</p></div>
-    </article>
-    <article class="season" style="--c:#d6457a">
-      <img src="assets/art/season-spring-1600.webp" srcset="assets/art/season-spring-800.webp 800w, assets/art/season-spring-1600.webp 1600w" sizes="100vw" alt="Весна: квітуча яблуня, лісовоз біля хати" loading="lazy" width="1600" height="533">
-      <div class="wrap"><h3>🌸 Весна</h3><p>Саджанці — в землю, бджоли — в поле, акація цвіте, а виноградарі чекають стовпчиків.</p></div>
-    </article>
-    <article class="season" style="--c:#2f8f46">
-      <img src="assets/art/season-summer-1600.webp" srcset="assets/art/season-summer-800.webp 800w, assets/art/season-summer-1600.webp 1600w" sizes="100vw" alt="Літо: зелене село, підприємство й ліс до обрію" loading="lazy" width="1600" height="533">
-      <div class="wrap"><h3>☀️ Літо</h3><p>Будівельний сезон: дошку беруть — тільки встигай пиляти. Але бережи ліс від пожеж.</p></div>
-    </article>
-    <article class="season" style="--c:#d9771f">
-      <img src="assets/art/season-autumn-1600.webp" srcset="assets/art/season-autumn-800.webp 800w, assets/art/season-autumn-1600.webp 1600w" sizes="100vw" alt="Осінній ліс у жовтому й помаранчевому" loading="lazy" width="1600" height="533">
-      <div class="wrap"><h3>🍂 Осінь</h3><p>Осінній базар, вино в бочках, дрова на зиму — і найкращі ціни для тих, хто вчасно продав.</p></div>
-    </article>
+  <!-- ═══ Рік у селі ═══ -->
+  <section id="rik" class="year" aria-labelledby="rik-h">
+    <div class="wrap">
+      <p class="eyebrow">Рік у Товстоліссі</p>
+      <h2 id="rik-h">Дванадцять місяців — дванадцять різних ігор</h2>
+      <p class="intro">Пори року міняють усе: ціни, роботу, свята й настрій села. День і ніч, будні й вихідні, дощ і сніг — а радіо грає за справжнім київським годинником.</p>
+      <ol class="months">
+        <li class="m m-w"><span class="m-h">❄️ Січень</span><b>6 — Водохреще: йордань на ставку</b><span>Ковзанка, дрова й пелети найдорожчі, корови на сіні</span></li>
+        <li class="m m-w"><span class="m-h">❄️ Лютий</span><b>Найтихіший місяць</b><span>Обрізка саду, ліс спить</span></li>
+        <li class="m m-s"><span class="m-h">🌱 Березень</span><b>8 березня, колдоговір із профкомом, старт футболу</b><span>Граблі в саду, дошка дорожчає</span></li>
+        <li class="m m-s"><span class="m-h">🌸 Квітень</span><b>Великдень, за ним — Проводи</b><span>Побілка саду, лелека на водокачці, посадка, стовпчики для винограду</span></li>
+        <li class="m m-s"><span class="m-h">🌼 Травень</span><b>9 — Храм на Миколи: хресна хода, ярмарок, «Лісні бабки», Кубок Храму</b><span>Цвіте сад і акація, заморозки, акацієвий мед, прокидається короїд</span></li>
+        <li class="m m-l"><span class="m-h">☀️ Червень</span><b>Пляж на ставку</b><span>Лісовий і польовий мед, сінокіс, падалиця</span></li>
+        <li class="m m-l"><span class="m-h">☀️ Липень</span><b>Будівельний сезон</b><span>Гречаний мед, посуха й пожежі в лісі</span></li>
+        <li class="m m-l"><span class="m-h">🌾 Серпень</span><b>29 — День пам'яті захисників</b><span>Білий налив, найсухіший місяць</span></li>
+        <li class="m m-a"><span class="m-h">🍎 Вересень</span><b>1 вересня в школі</b><span>Слава переможцю, Аліготе, кінець медового сезону</span></li>
+        <li class="m m-a"><span class="m-h">🍂 Жовтень</span><b>1 — День захисників і захисниць, Покрова; тиждень тверезості «Лісних бабок»</b><span>Ренет Симиренка, Ізабелла, буревії, дрова й бочки найдорожчі</span></li>
+        <li class="m m-a"><span class="m-h">🌧️ Листопад</span><b>Кінець футбольного сезону</b><span>Падалиця, дороги розкисають</span></li>
+        <li class="m m-w"><span class="m-h">🎄 Грудень</span><b>6 — Миколай, 24 — Святвечір, 25 — Різдво: вертеп і колядники</b><span>Ялинковий базар, «Новорічна двадцятка» по радіо</span></li>
+      </ol>
+      <div class="seasons-strip">
+        <img src="assets/shots/sadbloom-800.webp" alt="Весна: сад цвіте" width="800" height="450" loading="lazy">
+        <img src="assets/shots/stavok-800.webp" alt="Літо: пляж на ставку" width="800" height="450" loading="lazy">
+        <img src="assets/shots/sad-800.webp" alt="Осінь: збір яблук" width="800" height="450" loading="lazy">
+        <img src="assets/shots/kovzanka-800.webp" alt="Зима: ковзанка на ставку" width="800" height="450" loading="lazy">
+      </div>
+    </div>
   </section>
 
   <!-- ППО вночі -->
@@ -244,20 +495,6 @@
         <h2>Небо на замок</h2>
         <p>Тривоги, шахеди, укриття. Своя мобільна група й ППО біля підприємства. Уночі — тривожно, вранці — «Наші відпрацювали чисто. Дякуємо ППО!» І село живе далі.</p>
         <p class="fine">Без жахів і крові — гра про те, як громада тримається разом.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══ 6. Ролик ═══ -->
-  <section id="rolyk" class="video">
-    <div class="wrap">
-      <p class="eyebrow">Ролик</p>
-      <h2>Подивіться, як живе Товстолісся</h2>
-      <div class="player">
-        <!-- Ролик: assets/video/trailer.mp4 (з promo/build гри, 1280×720). Постер — ІЛЮСТРАЦІЯ «poster» 16:9 -->
-        <video controls playsinline preload="none" poster="assets/art/poster-1600.webp" width="1280" height="720">
-          <source src="assets/video/trailer.mp4" type="video/mp4">
-        </video>
       </div>
     </div>
   </section>
@@ -282,7 +519,7 @@
         </div>
       </div>
       <ul class="facts">
-        <li><span class="flag" aria-hidden="true"></span>Повністю українською</li><li>🎙️ Живі голоси</li><li>📴 Без інтернету</li><li>🚫 Без реклами й покупок</li><li>🍂 Пори року на 3D-мапі</li><li>📻 Своє радіо з 35 піснями</li>
+        <li><span class="flag" aria-hidden="true"></span>Повністю українською</li><li>🎙️ Живі голоси</li><li>📴 Без інтернету</li><li>🚫 Без реклами й покупок</li><li>🍂 Пори року на 3D-мапі</li><li>📻 Своє радіо з 36 піснями</li><li>🍎 Сад, виноградник, пасіка, ферма</li><li>📓 27 записок діда</li>
       </ul>
     </div>
   </section>
@@ -293,10 +530,14 @@
       <p class="eyebrow">Новини розробки</p>
       <h2>Що нового в Товстоліссі</h2>
       <div class="posts">
+        <article><time datetime="2026-12-20">20 грудня 2026</time><h3>Новий ролик і новий сайт</h3><p>Ролик «Село живе» під власну пісню, справжні знімки з гри — від дідової садиби до лісгоспу — і цілий розділ про господарство, село й записки діда.</p></article>
+        <article><time datetime="2026-12-02">2 грудня 2026</time><h3>Робоча ділянка й дашборди</h3><p>Маршрут біржа → пилорама й дровокольня → склад, навантажувачі й генератор. Побутовка з їдальнею біля лісового складу. «Аналітика» продажів і «Капітал» господарства.</p></article>
+        <article><time datetime="2026-12-01">1 грудня 2026</time><h3>«Живий дім» і виноградник</h3><p>Сімейні вечори після весілля, лоза на шпалері з гронами за сезоном, мальовані портрети всіх, хто дзвонить.</p></article>
+        <article><time datetime="2026-11-27">27 листопада 2026</time><h3>Різдво в Товстоліссі</h3><p>Дідух, кутя, служба, вертеп і колядники. Весільне шатро, хрест на в'їзді, маскувальні сітки в школі й тиждень тверезості від «Лісних бабок».</p></article>
+        <article><time datetime="2026-11-21">21 листопада 2026</time><h3>Виноградник і стара гуральня</h3><p>Мала пилорама, виноградник біля цвинтаря, гуральня з коньяком і віскі «Товстолісся», водокачка з лелекою й сільська пошта.</p></article>
         <article><time datetime="2026-11-29">29 листопада 2026</time><h3>Три хіт-паради на радіо</h3><p>«Топ-5 Вайбу» від Ярика, «Явдошина десятка» й «Новорічна двадцятка» отця Василя — з власними заставками, жартами й чесними ▲▼. А ще — цей сайт із живим ефіром.</p></article>
         <article><time datetime="2026-11-20">20 листопада 2026</time><h3>Програма «Жало»</h3><p>Зоя Жало стоїть у ямі й питає, де асфальт. Плюс «Гаряча лінія», «Коліна баби Явдохи» й кримінальна хроніка дільничного Сергія.</p></article>
-        <article><time datetime="2026-11-05">5 листопада 2026</time><h3>Перший ролик</h3><p>Село з висоти, цехи зсередини, Різдво під снігом — і «Слава Україні!» наприкінці.</p></article>
-        <article><time datetime="2026-10-28">28 жовтня 2026</time><h3>Гра готується до Google Play</h3><p>Політика конфіденційності опублікована, гра проходить останні перевірки перед виходом.</p></article>
+                <article><time datetime="2026-10-28">28 жовтня 2026</time><h3>Гра готується до Google Play</h3><p>Політика конфіденційності опублікована, гра проходить останні перевірки перед виходом.</p></article>
       </div>
     </div>
   </section>
