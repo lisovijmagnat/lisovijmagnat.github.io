@@ -33,6 +33,14 @@ jobs:
         with:
           node-version: 22
 
+      - name: Перевірити вигляд токена (без показу значення)
+        env:
+          T: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          echo "довжина: ${#T}"
+          case "$T" in cfat_*) echo "початок: cfat_ (так)";; *) echo "початок: НЕ cfat_";; esac
+          if printf '%s' "$T" | grep -q '[[:space:]]'; then echo "є пробіли або переноси рядка"; else echo "пробілів немає"; fi
+
       - name: Викласти на Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
